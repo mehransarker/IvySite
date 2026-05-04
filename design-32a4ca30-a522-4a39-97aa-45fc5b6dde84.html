@@ -1,0 +1,197 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Partner Application - Ivy Insights</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="6">
+    <script vid="7">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        ivy: {
+                            bg: '#0a0a0a',
+                            purple: '#b33eff',
+                            cyan: '#00f0ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style vid="8">
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #00f0ff;
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 30px rgba(179, 62, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .step-indicator {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-active {
+            background: linear-gradient(to right, #b33eff, #00f0ff);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(179, 62, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative w-full overflow-x-hidden" vid="9">
+    
+    
+    <div class="fixed inset-0 z-0 bg-[radial-gradient(circle_at_30%_30%,rgba(179,62,255,0.08)_0%,rgba(10,10,10,1)_50%)]" vid="10"></div>
+    <div class="fixed inset-0 z-0 bg-[radial-gradient(circle_at_70%_70%,rgba(0,240,255,0.05)_0%,rgba(10,10,10,1)_50%)]" vid="11"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-white/5" vid="12">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between" vid="13">
+            <div class="flex items-center gap-2 cursor-pointer group" onclick="window.location.reload()" vid="14">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-ivy-purple to-ivy-cyan flex items-center justify-center p-[1px]" vid="15">
+                    <div class="w-full h-full bg-[#0a0a0a] rounded-[7px] flex items-center justify-center group-hover:bg-transparent transition-colors duration-300" vid="16">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="17">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" vid="18"></path>
+                        </svg>
+                    </div>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-white" vid="19">Ivy Insights</span>
+            </div>
+            <button class="text-white/60 hover:text-white text-sm font-medium transition-colors" vid="20">Exit Application</button>
+        </div>
+    </nav>
+
+    <main class="flex-1 pt-32 pb-20 relative z-10 flex flex-col items-center px-6" vid="21">
+        
+        
+        <div class="text-center mb-12" vid="22">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-cyan/30 bg-ivy-cyan/5 mb-4" vid="23">
+                <span class="w-1.5 h-1.5 rounded-full bg-ivy-cyan animate-pulse" vid="24"></span>
+                <span class="text-[10px] font-bold tracking-widest text-ivy-cyan uppercase" vid="25">Cohort Enrollment 2025</span>
+            </div>
+            <h1 class="font-display text-4xl font-bold text-white mb-3" vid="26">Partner Application</h1>
+            <p class="text-white/50 text-sm max-w-md mx-auto" vid="27">Tell us about your digital ecosystem. We review every application to ensure a strategic fit for our factory model.</p>
+        </div>
+
+        
+        <div class="w-full max-w-2xl glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden" vid="28">
+            
+            <div class="flex items-center justify-between mb-12 relative" vid="29">
+                <div class="absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2 z-0" vid="30"></div>
+                <div class="relative z-10 flex flex-col items-center gap-2" vid="31">
+                    <div class="w-8 h-8 rounded-full step-active flex items-center justify-center text-xs font-bold" vid="32">1</div>
+                    <span class="text-[10px] text-white font-medium uppercase tracking-tighter" vid="33">Identity</span>
+                </div>
+                <div class="relative z-10 flex flex-col items-center gap-2" vid="34">
+                    <div class="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-bold text-white/40" vid="35">2</div>
+                    <span class="text-[10px] text-white/40 font-medium uppercase tracking-tighter" vid="36">Stats</span>
+                </div>
+                <div class="relative z-10 flex flex-col items-center gap-2" vid="37">
+                    <div class="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-bold text-white/40" vid="38">3</div>
+                    <span class="text-[10px] text-white/40 font-medium uppercase tracking-tighter" vid="39">Vision</span>
+                </div>
+            </div>
+
+            
+            <div id="step-1" class="space-y-6" vid="40">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" vid="41">
+                    <div class="space-y-2" vid="42">
+                        <label class="text-xs font-semibold text-white/70 ml-1" vid="43">Full Name</label>
+                        <input type="text" placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl input-field text-white text-sm" vid="44">
+                    </div>
+                    <div class="space-y-2" vid="45">
+                        <label class="text-xs font-semibold text-white/70 ml-1" vid="46">Email Address</label>
+                        <input type="email" placeholder="alex@creators.com" class="w-full px-4 py-3 rounded-xl input-field text-white text-sm" vid="47">
+                    </div>
+                </div>
+
+                <div class="space-y-2" vid="48">
+                    <label class="text-xs font-semibold text-white/70 ml-1" vid="49">Primary Niche</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" vid="50">
+                        <button class="p-3 rounded-xl border border-white/10 bg-white/5 hover:border-ivy-cyan transition-all text-[11px] text-white/80" vid="51">Lifestyle</button>
+                        <button class="p-3 rounded-xl border border-ivy-cyan bg-ivy-cyan/10 text-[11px] text-white" vid="52">Tech/AI</button>
+                        <button class="p-3 rounded-xl border border-white/10 bg-white/5 hover:border-ivy-cyan transition-all text-[11px] text-white/80" vid="53">Fitness</button>
+                        <button class="p-3 rounded-xl border border-white/10 bg-white/5 hover:border-ivy-cyan transition-all text-[11px] text-white/80" vid="54">Finance</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2" vid="55">
+                    <label class="text-xs font-semibold text-white/70 ml-1" vid="56">Main Social Handle</label>
+                    <div class="relative" vid="57">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-sm" vid="58">@</span>
+                        <input type="text" placeholder="username" class="w-full pl-9 pr-4 py-3 rounded-xl input-field text-white text-sm" vid="59">
+                    </div>
+                </div>
+
+                <div class="pt-6 flex justify-end" vid="60">
+                    <button class="btn-glow px-8 py-3 bg-white text-black rounded-full font-bold text-sm flex items-center gap-2 group" vid="61">
+                        Next Step
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="62">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" vid="63"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-ivy-purple/10 blur-[80px] rounded-full pointer-events-none" vid="64"></div>
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-ivy-cyan/10 blur-[80px] rounded-full pointer-events-none" vid="65"></div>
+        </div>
+
+        
+        <div class="mt-12 text-center" vid="66">
+            <p class="text-white/30 text-xs flex items-center justify-center gap-4" vid="67">
+                <span vid="68">2,400+ Applications this month</span>
+                <span class="w-1 h-1 bg-white/20 rounded-full" vid="69"></span>
+                <span vid="70">Avg. response time: 48 hours</span>
+            </p>
+        </div>
+    </main>
+
+    
+    <div class="fixed inset-0 z-[-1] opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 40px 40px;" vid="71"></div>
+
+</body></html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>&gt;
+    <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ivy - The First Influencer App Factory</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        ivy: {
+                            bg: '#0a0a0a',
+                            purple: '#b33eff',
+                            cyan: '#00f0ff',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            perspective: 1200px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .phone-mockup {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 24px;
+            overflow: hidden;
+            will-change: transform;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.45),
+                0 0 30px rgba(179, 62, 255, 0.2),
+                inset 0 0 1px rgba(255, 255, 255, 0.4);
+        }
+
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 55%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .app-icon-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-icon-inner svg {
+            width: 46px;
+            height: 46px;
+            color: #fff;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 0, 0, 1), 0 0 40px rgba(0, 0, 0, 1), 0 0 80px rgba(0, 0, 0, 0.8);
+            -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 30px rgba(179, 62, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+    </style>
+<style>
+        /* Styles extracted from the Process and Hero */
+        .timeline-line {
+            background: linear-gradient(to bottom, #b33eff, #00f0ff, #b33eff);
+            background-size: 100% 200%;
+            animation: flow 4s linear infinite;
+        }
+
+        @keyframes flow {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 0% 200%;
+            }
+        }
+
+        .milestone-glow {
+            box-shadow: 0 0 20px rgba(179, 62, 255, 0.6), inset 0 0 10px rgba(179, 62, 255, 0.4);
+        }
+
+        .cyan-glow {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        .step-number {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+            color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(179, 62, 255, 0.1);
+        }
+
+        .phone-mockup-inner {
+            width: 140px;
+            height: 280px;
+            border-radius: 24px;
+            background: #000;
+            border: 4px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .notch-small {
+            width: 50px;
+            height: 12px;
+            background: #000;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            z-index: 10;
+        }
+
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #00f0ff;
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .step-active {
+            background: linear-gradient(to right, #b33eff, #00f0ff);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+    </style>
+<style>
+        .phone-mockup {
+            filter: blur(2px) brightness(0.4);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex flex-col relative w-full overflow-x-hidden" style="background-color: #0a0a0a; color: #ffffff;">
+<canvas class="absolute inset-0 z-0 pointer-events-none w-full h-screen" id="particles"></canvas>
+<div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(179,62,255,0.1)_0%,rgba(10,10,10,1)_60%)] pointer-events-none h-screen">
+</div>
+<nav class="fixed top-0 w-full z-50 glass-nav border-b border-white/5">
+<div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative">
+<div class="flex items-center cursor-pointer group z-10">
+<img alt="Ivy Logo" class="h-24 object-contain w-auto" src="ivy-logo.png"/>
+</div>
+<div class="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 gap-8 text-sm font-medium text-white/70">
+<a class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" href="#process">How It Works</a>
+<a class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" href="#economics">Economics</a><a class="hover:text-white transition-colors" href="#apps">App
+                    Suite</a>
+<a class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" href="#apply">Apply</a>
+</div>
+<div class="z-10"><a class="px-6 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium hover:bg-gradient-to-r hover:from-violet-500 hover:via-blue-500 hover:to-fuchsia-500 hover:border-transparent hover:text-white hover:shadow-[0_0_25px_rgba(139,92,246,0.6)] transition-all duration-300 backdrop-blur-md" href="#apply">Apply to Partner</a></div>
+</div>
+</nav>
+<section class="relative w-full h-screen flex items-center justify-center z-10 pt-24" id="home">
+<div class="absolute inset-0 w-full h-full flex items-center justify-center transform-style-3d" id="scene">
+<div class="relative w-full h-full transform-style-3d flex items-center justify-center" id="world">
+<div class="absolute inset-0 transform-style-3d pointer-events-none" id="phones-container">
+<div class="phone-mockup" data-index="0">
+<div class="w-full h-full bg-gradient-to-br from-ivy-purple via-purple-600 to-purple-900"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279L0 9.306l8.332-1.151z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="1">
+<div class="w-full h-full bg-gradient-to-br from-ivy-cyan via-cyan-500 to-blue-700"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M13 2L4.09 12.97a1 1 0 00.77 1.63h6.07l-1.93 7.8a1 1 0 001.78.7L19.91 11.13a1 1 0 00-.77-1.63h-6.07l1.93-7.8A1 1 0 0013 2z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="2">
+<div class="w-full h-full bg-gradient-to-br from-ivy-purple to-ivy-cyan"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2l1.95 6.43h6.55l-5.3 3.85 2.03 6.43L12 14.86l-5.23 3.85 2.03-6.43L3.5 8.43h6.55z" opacity="0.95"></path>
+<circle cx="19" cy="5" r="1.5"></circle>
+<circle cx="5" cy="19" r="1"></circle>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="3">
+<div class="w-full h-full bg-gradient-to-br from-ivy-cyan via-blue-600 to-ivy-purple"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="4">
+<div class="w-full h-full bg-gradient-to-br from-purple-700 via-ivy-purple to-fuchsia-500"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M9 17.5V4.5l12-2v13c0 1.93-1.79 3.5-4 3.5s-4-1.57-4-3.5 1.79-3.5 4-3.5c.74 0 1.43.18 2 .49V6.69l-8 1.33v9.48c0 1.93-1.79 3.5-4 3.5S3 19.43 3 17.5 4.79 14 7 14c.74 0 1.43.18 2 .49V17.5z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="5">
+<div class="w-full h-full bg-gradient-to-br from-ivy-cyan via-sky-500 to-indigo-600"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="6">
+<div class="w-full h-full bg-gradient-to-br from-ivy-purple via-pink-500 to-ivy-cyan"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"></path>
+</svg>
+</div>
+</div>
+<div class="phone-mockup" data-index="7">
+<div class="w-full h-full bg-gradient-to-br from-blue-600 via-ivy-cyan to-ivy-purple"></div>
+<div class="app-icon-inner">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute flex flex-col items-center justify-center text-center p-12 z-[100] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 drop-shadow-[0_0_20px_rgba(0,0,0,1)] drop-shadow-[0_0_40px_rgba(0,0,0,0.8)]" style=" width: 800px; pointer-events: none;">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ivy-purple/30 bg-ivy-purple/10 backdrop-blur-md mb-8">
+<span class="w-2 h-2 rounded-full bg-ivy-cyan animate-pulse"></span>
+<span class="text-xs font-semibold tracking-wider text-ivy-purple uppercase">Build</span>
+</div>
+<h1 class="font-display text-5xl md:text-7xl font-bold leading-tight mb-6 text-glow">
+<span class="block text-white drop-shadow-[0_0_10px_rgba(0,0,0,1)]">The App Factory</span>
+<span class="block text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple" style="-webkit-text-stroke: 0; text-shadow: none;">for
+                    Influencers</span>
+</h1>
+<p class="text-lg md:text-xl font-medium max-w-2xl mb-12 leading-relaxed text-white" style="text-shadow: 0 0 10px rgba(0,0,0,1), 0 0 20px rgba(0,0,0,1);">We partner with top creators to
+                build apps their audiences actually want. 50/50 ownership, your audience, $0 CAC.</p>
+<a class="pointer-events-auto btn-glow group relative px-8 py-4 bg-white text-black rounded-full font-semibold text-lg overflow-hidden" href="#apply"><span class="relative z-10 flex items-center gap-2">Apply to Partner<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg></span>
+<div class="absolute inset-0 bg-gradient-to-r from-ivy-cyan to-ivy-purple opacity-0 group-hover:opacity-20 transition-opacity">
+</div>
+</a>
+<div class="pointer-events-auto grid grid-cols-3 gap-6 md:gap-12 mt-16 w-full max-w-2xl">
+<div class="text-center">
+<h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 drop-shadow-[0_0_10px_rgba(0,0,0,1)]"><span class="count-up" data-suffix="M+" data-value="50">0M+</span></h3>
+<p class="text-white/60 text-xs md:text-sm" style="text-shadow: 0 0 10px rgba(0,0,0,1);">App Audience</p>
+</div>
+<div class="text-center">
+<h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 drop-shadow-[0_0_10px_rgba(0,0,0,1)]"><span class="count-up" data-prefix="$" data-suffix="M" data-value="24">$0M</span></h3>
+<p class="text-white/60 text-xs md:text-sm" style="text-shadow: 0 0 10px rgba(0,0,0,1);">Revenue Potential</p>
+</div>
+<div class="text-center">
+<h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 drop-shadow-[0_0_10px_rgba(0,0,0,1)]">$0</h3>
+<p class="text-white/60 text-xs md:text-sm" style="text-shadow: 0 0 10px rgba(0,0,0,1);">CAC</p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative z-10 pt-32 pb-24 px-6" id="process">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-cyan/30 bg-ivy-cyan/5 mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-ivy-cyan animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest text-ivy-cyan uppercase">PROCESS</span>
+</div>
+<h1 class="font-display text-4xl md:text-6xl font-bold mb-6">
+                    How <span class="text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple">It
+                        Works</span>
+</h1>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- Connecting line for desktop -->
+<div class="hidden md:block absolute top-[4rem] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-ivy-purple/0 via-ivy-cyan/50 to-ivy-purple/0 z-[-1]">
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col items-center text-center relative">
+<div class="w-20 h-20 rounded-full border-2 border-ivy-purple flex items-center justify-center text-2xl font-black text-white bg-[#0a0a0a] mb-6 shadow-[0_0_20px_rgba(179,62,255,0.3)]">
+                        01</div>
+<div class="mb-4 text-white/70">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Partner</h3>
+<p class="text-white/50 text-sm">We team up 50/50 with creators who want to build something real.
+                    </p>
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col items-center text-center relative">
+<div class="w-20 h-20 rounded-full border-2 border-ivy-cyan flex items-center justify-center text-2xl font-black text-white bg-[#0a0a0a] mb-6 shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+                        02</div>
+<div class="mb-4 text-white/70">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Ideate</h3>
+<p class="text-white/50 text-sm">Together we find the perfect app idea for your audience.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col items-center text-center relative">
+<div class="w-20 h-20 rounded-full border-2 border-ivy-purple flex items-center justify-center text-2xl font-black text-white bg-[#0a0a0a] mb-6 shadow-[0_0_20px_rgba(179,62,255,0.3)]">
+                        03</div>
+<div class="mb-4 text-white/70">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Build</h3>
+<p class="text-white/50 text-sm">We handle the product. You keep making content.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col items-center text-center relative">
+<div class="w-20 h-20 rounded-full border-2 border-ivy-cyan flex items-center justify-center text-2xl font-black text-white bg-[#0a0a0a] mb-6 shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+                        04</div>
+<div class="mb-4 text-white/70">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Launch</h3>
+<p class="text-white/50 text-sm">You promote to your audience. Zero ad spend needed.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative z-10 pt-32 pb-20 px-6 max-w-7xl mx-auto" id="economics">
+<div class="text-center mb-20">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-purple/30 bg-ivy-purple/5 mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-ivy-cyan animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest text-ivy-purple uppercase">REVENUE MODEL</span>
+</div>
+<h1 class="font-display text-4xl md:text-6xl font-bold mb-6">
+                Economics <span class="text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple">per
+                    App</span>
+</h1>
+</div>
+<div class="glass-card p-12 rounded-3xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+<!-- Col 1 -->
+<div class="flex flex-col items-center justify-end p-4 relative h-40">
+<h2 class="text-6xl md:text-7xl font-display font-bold text-white mb-2 leading-none"><span class="count-up" data-suffix="M" data-value="20">0M</span></h2>
+<p class="text-white/60 text-sm font-medium">Followers</p>
+</div>
+<!-- Col 2 -->
+<div class="flex flex-col items-center justify-end p-4 relative h-40">
+<div class="absolute top-0 w-full text-center">
+<p class="text-white/40 text-xs md:text-sm whitespace-nowrap">× 1% conversion rate =</p>
+</div>
+<h2 class="text-6xl md:text-7xl font-display font-bold text-white mb-2 leading-none"><span class="count-up" data-suffix="K" data-value="200">0K</span></h2>
+<p class="text-white/60 text-sm font-medium">Paying Users</p>
+</div>
+<!-- Col 3 -->
+<div class="flex flex-col items-center justify-end p-4 relative h-40">
+<div class="absolute top-0 w-full text-center">
+<p class="text-white/40 text-xs md:text-sm whitespace-nowrap">× $9.99 for 12 months ≈</p>
+</div>
+<h2 class="text-6xl md:text-7xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-ivy-purple to-ivy-cyan mb-2 leading-none">
+<span class="count-up" data-prefix="$" data-suffix="M" data-value="24">$0M</span>
+</h2>
+<p class="text-white/60 text-sm font-medium">Annual Revenue</p>
+</div>
+</div>
+<div class="mt-12 text-center border-t border-white/5 pt-8">
+<p class="text-white/50 text-sm">You bring the audience. We build the app. Revenue is split 50/50.
+                    Simple.</p>
+</div>
+</div>
+</section>
+<section class="relative z-10 pt-32 pb-8 px-6 max-w-6xl mx-auto" id="apps">
+<div class="text-center mb-20">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-cyan/30 bg-ivy-cyan/5 mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-ivy-cyan animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest text-ivy-cyan uppercase">PORTFOLIO</span>
+</div>
+<h1 class="font-display text-4xl md:text-6xl font-bold mb-6">
+                Ivy's First <span class="text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple">Cohort</span>
+</h1>
+<p class="text-white/50 max-w-2xl mx-auto text-lg font-light">Meet the creators we're building
+                alongside.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<a class="glass-card rounded-3xl p-6 md:p-8 flex items-center gap-5 cursor-pointer no-underline" href="https://www.instagram.com/emmycombss/" rel="noopener noreferrer" target="_blank">
+<div class="flex-shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(179,62,255,0.25)] bg-white/5">
+<img alt="Emmy Combs" class="w-full h-full object-cover" src="emmy.png"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-xl md:text-2xl font-display font-bold text-white mb-1 underline decoration-2 underline-offset-4">EMMY COMBS</h3>
+<p class="text-base md:text-lg font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple mb-2">27M+ Followers</p>
+<p class="text-ivy-purple text-xs font-bold uppercase tracking-wider mb-2">Beauty Influencer</p>
+<p class="text-white/70 text-sm leading-relaxed">Seasonal Wellness App</p>
+</div>
+</a>
+<a class="glass-card rounded-3xl p-6 md:p-8 flex items-center gap-5 cursor-pointer no-underline" href="https://www.instagram.com/zachjustice/" rel="noopener noreferrer" target="_blank">
+<div class="flex-shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(0,240,255,0.25)] bg-white/5">
+<img alt="Zach Justice" class="w-full h-full object-cover" src="zach.png"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-xl md:text-2xl font-display font-bold text-white mb-1 underline decoration-2 underline-offset-4">ZACH JUSTICE</h3>
+<p class="text-base md:text-lg font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple mb-2">13M+ Followers</p>
+<p class="text-ivy-purple text-xs font-bold uppercase tracking-wider mb-2">Comedy Influencer</p>
+<p class="text-white/70 text-sm leading-relaxed">Viral Social Game</p>
+</div>
+</a>
+<a class="glass-card rounded-3xl p-6 md:p-8 flex items-center gap-5 cursor-pointer no-underline" href="https://www.instagram.com/carringtonusa/" rel="noopener noreferrer" target="_blank">
+<div class="flex-shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(179,62,255,0.25)] bg-white/5">
+<img alt="Carrington" class="w-full h-full object-cover" src="carrington.png"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-xl md:text-2xl font-display font-bold text-white mb-1 underline decoration-2 underline-offset-4">CARRINGTON</h3>
+<p class="text-base md:text-lg font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple mb-2">5M+ Followers</p>
+<p class="text-ivy-purple text-xs font-bold uppercase tracking-wider mb-2">Music Influencer</p>
+<p class="text-white/70 text-sm leading-relaxed">Content Growth Engine</p>
+</div>
+</a>
+<a class="glass-card rounded-3xl p-6 md:p-8 flex items-center gap-5 cursor-pointer no-underline" href="https://www.instagram.com/itsmikeymurphy/" rel="noopener noreferrer" target="_blank">
+<div class="flex-shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_30px_rgba(0,240,255,0.25)] bg-white/5">
+<img alt="Michaela Jill Murphy" class="w-full h-full object-cover" src="michaela.png"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-xl md:text-2xl font-display font-bold text-white mb-1 underline decoration-2 underline-offset-4">MICHAELA JILL MURPHY</h3>
+<p class="text-base md:text-lg font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple mb-2">500K+ Followers</p>
+<p class="text-ivy-purple text-xs font-bold uppercase tracking-wider mb-2">Anime Influencer</p>
+<p class="text-white/70 text-sm leading-relaxed">Fan Activation Platform</p>
+</div>
+</a>
+</div>
+</section>
+<section class="relative z-10 pt-32 pb-20 flex flex-col items-center px-6" id="apply">
+<div class="text-center mb-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-cyan/30 bg-ivy-cyan/5 mb-4">
+<span class="w-1.5 h-1.5 rounded-full bg-ivy-cyan animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest text-ivy-cyan uppercase">Application</span>
+</div>
+<h1 class="font-display text-4xl font-bold text-white mb-3">Apply to Partner</h1>
+<p class="text-white/50 text-sm max-w-md mx-auto">Tell us about yourself and your audience. We'll be in
+                touch.</p>
+</div>
+<div class="w-full max-w-2xl glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+<div class="space-y-5 relative z-10">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-white ml-1">What's your content niche?</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-xl input-field text-white text-sm appearance-none cursor-pointer bg-[#0a0a0a]">
+<option disabled="" selected="" value="">Select your niche</option>
+<option value="beauty">Beauty &amp; Skincare</option>
+<option value="fitness">Fitness &amp; Health</option>
+<option value="comedy">Comedy &amp; Entertainment</option>
+<option value="music">Music</option>
+<option value="gaming">Gaming</option>
+<option value="lifestyle">Lifestyle</option>
+<option value="education">Education</option>
+<option value="tech">Tech</option>
+<option value="food">Food &amp; Cooking</option>
+<option value="travel">Travel</option>
+<option value="fashion">Fashion</option>
+<option value="other">Other</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-white ml-1">Total followers across all platforms</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-xl input-field text-white text-sm appearance-none cursor-pointer bg-[#0a0a0a]">
+<option disabled="" selected="" value="">Select follower range</option>
+<option value="100k-500k">100K - 500K</option>
+<option value="500k-1m">500K - 1M</option>
+<option value="1m-5m">1M - 5M</option>
+<option value="5m-10m">5M - 10M</option>
+<option value="10m-25m">10M - 25M</option>
+<option value="25m+">25M+</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-white ml-1">Investment budget for app development</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-xl input-field text-white text-sm appearance-none cursor-pointer bg-[#0a0a0a]">
+<option disabled="" selected="" value="">Select budget range</option>
+<option value="10k-50k">$10K - $50K</option>
+<option value="50k-100k">$50K - $100K</option>
+<option value="100k-250k">$100K - $250K</option>
+<option value="250k+">$250K+</option>
+<option value="discuss">Let's discuss</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-white ml-1">Email address</label>
+<input class="w-full px-4 py-3 rounded-xl input-field text-white text-sm bg-transparent" placeholder="you@example.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-white ml-1">Phone number <span class="text-white/40">(optional)</span></label>
+<input class="w-full px-4 py-3 rounded-xl input-field text-white text-sm bg-transparent" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="pt-4">
+<button class="w-full btn-glow px-8 py-4 bg-white text-black rounded-xl font-bold text-sm flex items-center justify-center gap-2 group hover:bg-gray-100 transition-colors">
+                        Submit Application
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-ivy-purple/10 blur-[80px] rounded-full pointer-events-none z-0">
+</div>
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-ivy-cyan/10 blur-[80px] rounded-full pointer-events-none z-0">
+</div>
+</div>
+</section>
+<footer class="border-t border-white/5 py-12 px-6">
+<div class="max-w-7xl mx-auto items-center gap-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+<div class="flex justify-center md:justify-start">
+<img alt="Ivy Logo" class="h-24 object-contain w-auto" src="ivy-logo.png"/>
+</div>
+<div class="flex justify-center gap-8 text-sm text-white/30 whitespace-nowrap">
+<a class="hover:text-white transition-colors" href="privacy-policy.html">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="terms.html">Terms and Conditions</a>
+</div>
+<div class="flex justify-center md:justify-end">
+<p class="text-xs text-white/20 w-fit">© 2026 Ivy Insights LLC. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+
+            particles = [];
+            const particleCount = Math.floor((width * height) / 15000);
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 1.5 + 0.5,
+                    color: Math.random() > 0.5 ? 'rgba(179, 62, 255, ' : 'rgba(0, 240, 255, '
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                const opacity = p.size / 2;
+                ctx.fillStyle = p.color + opacity + ')';
+                ctx.fill();
+
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        let lineOpacity = (1 - dist / 120) * 0.15;
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${lineOpacity})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawParticles();
+
+
+        const world = document.getElementById('world');
+        const phones = document.querySelectorAll('.phone-mockup');
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetRotateX = 0;
+        let targetRotateY = 0;
+        let currentRotateX = 0;
+        let currentRotateY = 0;
+
+
+        let orbitAngle = 0;
+        const radius = window.innerWidth < 768 ? 200 : 380;
+
+
+        // Mouse no longer affects orbit rotation
+
+        function animateScene() {
+
+            currentRotateX += (targetRotateX - currentRotateX) * 0.05;
+            currentRotateY += (targetRotateY - currentRotateY) * 0.05;
+
+
+            world.style.transform = `rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg)`;
+
+
+            orbitAngle += 0.003;
+
+            phones.forEach((phone, index) => {
+
+                const angleOffset = (index / phones.length) * Math.PI * 2;
+                const totalAngle = orbitAngle + angleOffset;
+
+
+                const x = Math.sin(totalAngle) * radius;
+                const z = Math.cos(totalAngle) * radius;
+
+
+                const y = -window.innerHeight * 0.1 + Math.sin(totalAngle * 2) * 30;
+
+
+
+
+
+
+                const tiltX = Math.sin(totalAngle) * 10;
+                const tiltY = -Math.sin(totalAngle) * 15;
+
+                phone.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+
+
+
+
+                phone.style.zIndex = Math.round(z + 1000);
+
+
+                const opacity = (z + radius) / (radius * 2);
+                phone.style.opacity = 0.2 + (opacity * 0.4);
+            });
+
+            requestAnimationFrame(animateScene);
+        }
+
+        animateScene();
+    </script>
+<script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        if (el.classList.contains('counted')) return;
+                        el.classList.add('counted');
+
+                        const target = parseFloat(el.getAttribute('data-value'));
+                        const prefix = el.getAttribute('data-prefix') || '';
+                        const suffix = el.getAttribute('data-suffix') || '';
+                        const decimals = parseInt(el.getAttribute('data-decimals') || 0);
+                        const duration = 2000;
+                        const start = performance.now();
+
+                        const animate = (time) => {
+                            let progress = (time - start) / duration;
+                            if (progress > 1) progress = 1;
+
+                            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                            const current = target * easeOutQuart;
+
+                            let formatted = current.toFixed(decimals);
+
+                            // Add commas for thousands
+                            let parts = formatted.split('.');
+                            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            formatted = parts.join('.');
+
+                            el.innerText = prefix + formatted + suffix;
+
+                            if (progress < 1) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                // ensure final target is perfectly hit
+                                let finalFormat = target.toFixed(decimals);
+                                let fParts = finalFormat.split('.');
+                                fParts[0] = fParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                el.innerText = prefix + fParts.join('.') + suffix;
+                            }
+                        };
+                        requestAnimationFrame(animate);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.count-up').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

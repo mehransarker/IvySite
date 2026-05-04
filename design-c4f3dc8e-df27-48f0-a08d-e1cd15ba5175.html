@@ -1,0 +1,511 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Ivy Insights - The First Influencer App Factory</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="6">
+    <script vid="7">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        ivy: {
+                            bg: '#0a0a0a',
+                            purple: '#b33eff',
+                            cyan: '#00f0ff',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style vid="8">
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            perspective: 1200px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 580px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 48px;
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 0 40px rgba(179, 62, 255, 0.15),
+                inset 0 0 20px rgba(0, 240, 255, 0.05),
+                inset 0 0 2px rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 48px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(179,62,255,0.5), rgba(0,240,255,0.5), transparent, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 28px;
+            background: #000;
+            border-radius: 14px;
+            z-index: 10;
+            box-shadow: inset 0 -1px 2px rgba(255,255,255,0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 30px rgba(179, 62, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative w-full h-full overflow-hidden" vid="9">
+
+    <canvas id="particles" class="absolute inset-0 z-0 pointer-events-none" vid="10"></canvas>
+
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(179,62,255,0.1)_0%,rgba(10,10,10,1)_60%)] pointer-events-none" vid="11"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-white/5" vid="12">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between" vid="13">
+            <div class="flex items-center gap-2 cursor-pointer group" vid="14">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-ivy-purple to-ivy-cyan flex items-center justify-center p-[1px]" vid="15">
+                    <div class="w-full h-full bg-[#0a0a0a] rounded-[7px] flex items-center justify-center group-hover:bg-transparent transition-colors duration-300" vid="16">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="17">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" vid="18"></path>
+                        </svg>
+                    </div>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/70 transition-all" vid="19">Ivy Insights</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/70" vid="20">
+                <a href="#" class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" vid="21">About</a>
+                <a href="#" class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" vid="22">Cohorts</a>
+                <a href="#" class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" vid="23">Process</a>
+                <a href="#" class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" vid="24">Apps</a>
+                <a href="#" class="hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-ivy-cyan hover:after:w-full after:transition-all after:duration-300" vid="25">Contact</a>
+            </div>
+
+            <button class="px-6 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md" vid="26">
+                Sign In
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-1 relative w-full h-screen flex items-center justify-center z-10" vid="27">
+        
+        <div id="scene" class="absolute inset-0 w-full h-full flex items-center justify-center transform-style-3d" vid="28">
+            
+            <div id="world" class="relative w-full h-full transform-style-3d flex items-center justify-center" vid="29">
+
+                <div class="absolute z-10 flex flex-col items-center justify-center text-center transform-style-3d" style="transform: translateZ(-150px); width: 800px; pointer-events: none;" vid="30">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ivy-purple/30 bg-ivy-purple/10 backdrop-blur-md mb-8" vid="31">
+                        <span class="w-2 h-2 rounded-full bg-ivy-cyan animate-pulse" vid="32"></span>
+                        <span class="text-xs font-semibold tracking-wider text-ivy-purple uppercase" vid="33">Redefining Ownership</span>
+                    </div>
+                    
+                    <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight mb-6 text-glow" vid="34">
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70" vid="35">The First Influencer</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan via-white to-ivy-purple" vid="36">App Factory</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-t from-white/40 to-white" vid="37">in the World</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-white/60 font-light max-w-2xl mb-12 leading-relaxed" vid="38">
+                        Influencers bring the audience. We build the app. <br vid="39">
+                        <span class="text-white font-medium" vid="40">We both own it.</span>
+                    </p>
+                    
+                    <button class="pointer-events-auto btn-glow group relative px-8 py-4 bg-white text-black rounded-full font-semibold text-lg overflow-hidden" vid="41">
+                        <span class="relative z-10 flex items-center gap-2" vid="42">
+                            Partner With Us
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="43">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" vid="44"></path>
+                            </svg>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-ivy-cyan to-ivy-purple opacity-0 group-hover:opacity-20 transition-opacity" vid="45"></div>
+                    </button>
+                </div>
+
+                <div id="phones-container" class="absolute inset-0 transform-style-3d pointer-events-none" vid="46">
+                    
+                    
+                    <div class="phone-mockup" data-index="0" vid="47">
+                        <div class="phone-notch" vid="48"></div>
+                        <div class="w-full h-full bg-[#0f0f13] p-5 pt-14 flex flex-col gap-4" vid="49">
+                            <div class="flex items-center justify-between mb-2" vid="50">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-ivy-purple to-ivy-cyan p-[2px]" vid="51">
+                                    <div class="w-full h-full bg-[#0f0f13] rounded-full border border-white/20" vid="52"></div>
+                                </div>
+                                <svg class="w-5 h-5 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="53"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" vid="54"></path></svg>
+                            </div>
+                            <div vid="55">
+                                <p class="text-white/50 text-xs mb-1" vid="56">Total Revenue</p>
+                                <h3 class="text-2xl font-display font-bold text-white" vid="57">$124,500<span class="text-ivy-cyan text-sm ml-2" vid="58">↑ 12%</span></h3>
+                            </div>
+                            <div class="h-32 w-full mt-4 flex items-end justify-between gap-2 border-b border-white/10 pb-2" vid="59">
+                                <div class="w-full bg-ivy-purple/20 rounded-t-sm h-[30%]" vid="60"></div>
+                                <div class="w-full bg-ivy-purple/20 rounded-t-sm h-[50%]" vid="61"></div>
+                                <div class="w-full bg-ivy-purple/40 rounded-t-sm h-[40%]" vid="62"></div>
+                                <div class="w-full bg-ivy-purple/60 rounded-t-sm h-[70%]" vid="63"></div>
+                                <div class="w-full bg-ivy-cyan/60 rounded-t-sm h-[90%] relative shadow-[0_0_10px_rgba(0,240,255,0.5)]" vid="64"></div>
+                                <div class="w-full bg-ivy-purple/20 rounded-t-sm h-[60%]" vid="65"></div>
+                            </div>
+                            <div class="mt-4 flex flex-col gap-3" vid="66">
+                                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5" vid="67">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400" vid="68">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="69"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" vid="70"></path></svg>
+                                    </div>
+                                    <div class="flex-1" vid="71">
+                                        <p class="text-sm text-white font-medium" vid="72">New Subs</p>
+                                        <p class="text-xs text-white/50" vid="73">+2,400 this week</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5" vid="74">
+                                    <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400" vid="75">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="76"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" vid="77"></path></svg>
+                                    </div>
+                                    <div class="flex-1" vid="78">
+                                        <p class="text-sm text-white font-medium" vid="79">Engagement</p>
+                                        <p class="text-xs text-white/50" vid="80">8.4% avg rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="phone-mockup" data-index="1" vid="81">
+                        <div class="phone-notch" vid="82"></div>
+                        <div class="w-full h-full bg-gradient-to-b from-[#1a1025] to-[#0f0f13] p-4 pt-16 flex flex-col gap-4" vid="83">
+                            <div class="w-full h-48 rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex flex-col justify-end p-4" vid="84">
+                                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-50" vid="85"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" vid="86"></div>
+                                <div class="relative z-10 flex items-center gap-3" vid="87">
+                                    <div class="w-10 h-10 rounded-full bg-gray-700 border-2 border-ivy-purple" vid="88"></div>
+                                    <div vid="89">
+                                        <p class="text-sm font-medium text-white" vid="90">Exclusive Drop</p>
+                                        <p class="text-xs text-white/60" vid="91">Members only</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-2 overflow-hidden pb-2" vid="92">
+                                <div class="min-w-[80px] h-[100px] rounded-xl bg-white/10 border border-white/5 flex flex-col items-center justify-center gap-2 p-2 relative overflow-hidden" vid="93">
+                                    <div class="w-8 h-8 rounded-full bg-ivy-cyan/20 flex items-center justify-center text-ivy-cyan" vid="94"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="95"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" vid="96"></path></svg></div>
+                                    <span class="text-[10px] text-white/70" vid="97">Live</span>
+                                    <div class="absolute bottom-0 left-0 w-full h-1 bg-ivy-cyan" vid="98"></div>
+                                </div>
+                                <div class="min-w-[80px] h-[100px] rounded-xl bg-white/5 border border-white/5 flex flex-col items-center justify-center gap-2 p-2" vid="99">
+                                    <div class="w-8 h-8 rounded-full bg-white/10" vid="100"></div>
+                                    <div class="w-10 h-2 bg-white/20 rounded-full" vid="101"></div>
+                                </div>
+                                <div class="min-w-[80px] h-[100px] rounded-xl bg-white/5 border border-white/5 flex flex-col items-center justify-center gap-2 p-2" vid="102">
+                                    <div class="w-8 h-8 rounded-full bg-white/10" vid="103"></div>
+                                    <div class="w-10 h-2 bg-white/20 rounded-full" vid="104"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 bg-white/5 border border-white/10 rounded-2xl p-4" vid="105">
+                                <div class="flex items-center gap-3 mb-3" vid="106">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-pink-500" vid="107"></div>
+                                    <div class="flex-1" vid="108">
+                                        <div class="w-20 h-2 bg-white/20 rounded-full mb-1" vid="109"></div>
+                                        <div class="w-12 h-2 bg-white/10 rounded-full" vid="110"></div>
+                                    </div>
+                                </div>
+                                <div class="w-full h-20 bg-white/5 rounded-xl mb-3" vid="111"></div>
+                                <div class="w-full h-2 bg-white/10 rounded-full w-3/4" vid="112"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="phone-mockup" data-index="2" vid="113">
+                        <div class="phone-notch" vid="114"></div>
+                        <div class="w-full h-full bg-[#0a0f14] p-5 pt-16 flex flex-col gap-5" vid="115">
+                            <h2 class="text-xl font-display font-semibold text-white mb-2" vid="116">App Config</h2>
+                            
+                            <div class="flex flex-col gap-4" vid="117">
+                                <div class="flex items-center justify-between" vid="118">
+                                    <div class="flex items-center gap-3" vid="119">
+                                        <div class="w-8 h-8 rounded-lg bg-ivy-purple/20 flex items-center justify-center text-ivy-purple" vid="120">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="121"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" vid="122"></path></svg>
+                                        </div>
+                                        <span class="text-sm text-white/90" vid="123">Premium Tier</span>
+                                    </div>
+                                    <div class="w-10 h-6 bg-ivy-cyan rounded-full relative shadow-[0_0_10px_rgba(0,240,255,0.4)]" vid="124">
+                                        <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full" vid="125"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between" vid="126">
+                                    <div class="flex items-center gap-3" vid="127">
+                                        <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/50" vid="128">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="129"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" vid="130"></path></svg>
+                                        </div>
+                                        <span class="text-sm text-white/90" vid="131">Live Streams</span>
+                                    </div>
+                                    <div class="w-10 h-6 bg-white/10 rounded-full relative" vid="132">
+                                        <div class="absolute left-1 top-1 w-4 h-4 bg-white/50 rounded-full" vid="133"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 rounded-2xl border border-ivy-cyan/30 bg-ivy-cyan/5 relative overflow-hidden" vid="134">
+                                <div class="absolute top-0 right-0 w-20 h-20 bg-ivy-cyan/20 blur-2xl rounded-full" vid="135"></div>
+                                <h4 class="text-sm font-medium text-white mb-1" vid="136">Theme Colors</h4>
+                                <div class="flex gap-2 mt-3" vid="137">
+                                    <div class="w-8 h-8 rounded-full bg-black border-2 border-ivy-cyan shadow-[0_0_10px_rgba(0,240,255,0.3)]" vid="138"></div>
+                                    <div class="w-8 h-8 rounded-full bg-white border border-white/20" vid="139"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border border-white/20" vid="140"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 bg-white/5 border border-white/10 rounded-t-2xl mt-4 p-4" vid="141">
+                                <div class="w-full h-8 bg-white/10 rounded-lg mb-3" vid="142"></div>
+                                <div class="w-3/4 h-4 bg-white/5 rounded" vid="143"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="phone-mockup" data-index="3" vid="144">
+                        <div class="phone-notch" vid="145"></div>
+                        <div class="w-full h-full bg-[#0a0a0a] p-3 pt-14 flex flex-col gap-3" vid="146">
+                            <div class="grid grid-cols-2 gap-3" vid="147">
+                                <div class="h-32 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 p-3 flex flex-col justify-end" vid="148">
+                                    <div class="w-6 h-6 rounded-full bg-white/20 mb-2" vid="149"></div>
+                                    <div class="w-full h-2 bg-white/20 rounded-full" vid="150"></div>
+                                </div>
+                                <div class="h-32 rounded-xl bg-gradient-to-br from-ivy-purple/30 to-ivy-cyan/10 border border-ivy-purple/30 p-3 flex flex-col justify-end relative overflow-hidden" vid="151">
+                                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjIpIi8+PC9zdmc+')] opacity-50" vid="152"></div>
+                                    <div class="w-6 h-6 rounded-full bg-white mb-2 z-10" vid="153"></div>
+                                    <div class="w-3/4 h-2 bg-white rounded-full z-10 shadow-[0_0_8px_rgba(255,255,255,0.8)]" vid="154"></div>
+                                </div>
+                            </div>
+                            <div class="h-40 w-full rounded-xl bg-white/5 border border-white/10 p-3 relative" vid="155">
+                                <div class="absolute top-3 right-3 px-2 py-1 bg-black/50 backdrop-blur rounded text-[9px] font-bold text-white border border-white/10" vid="156">NEW</div>
+                                <div class="w-10 h-10 rounded-full bg-white/10 absolute bottom-3 left-3" vid="157"></div>
+                                <div class="w-24 h-3 bg-white/20 rounded-full absolute bottom-8 left-16" vid="158"></div>
+                                <div class="w-16 h-2 bg-white/10 rounded-full absolute bottom-4 left-16" vid="159"></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 flex-1" vid="160">
+                                <div class="rounded-lg bg-white/5" vid="161"></div>
+                                <div class="rounded-lg bg-white/10" vid="162"></div>
+                                <div class="rounded-lg bg-white/5" vid="163"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script vid="164">
+        
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            
+            particles = [];
+            const particleCount = Math.floor((width * height) / 15000); 
+            
+            for(let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 1.5 + 0.5,
+                    color: Math.random() > 0.5 ? 'rgba(179, 62, 255, ' : 'rgba(0, 240, 255, '
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for(let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                
+                
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                
+                if(p.x < 0) p.x = width;
+                if(p.x > width) p.x = 0;
+                if(p.y < 0) p.y = height;
+                if(p.y > height) p.y = 0;
+                
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                const opacity = p.size / 2;
+                ctx.fillStyle = p.color + opacity + ')';
+                ctx.fill();
+                
+                
+                for(let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if(dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        let lineOpacity = (1 - dist/120) * 0.15;
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${lineOpacity})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawParticles();
+
+        
+        const world = document.getElementById('world');
+        const phones = document.querySelectorAll('.phone-mockup');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetRotateX = 0;
+        let targetRotateY = 0;
+        let currentRotateX = 0;
+        let currentRotateY = 0;
+
+        
+        let orbitAngle = 0;
+        const radius = window.innerWidth < 768 ? 200 : 380; 
+
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+            
+            targetRotateY = mouseX * 10; 
+            targetRotateX = -mouseY * 10;
+        });
+
+        function animateScene() {
+            
+            currentRotateX += (targetRotateX - currentRotateX) * 0.05;
+            currentRotateY += (targetRotateY - currentRotateY) * 0.05;
+            
+            
+            world.style.transform = `rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg)`;
+
+            
+            orbitAngle += 0.003; 
+
+            phones.forEach((phone, index) => {
+                
+                const angleOffset = (index / phones.length) * Math.PI * 2;
+                const totalAngle = orbitAngle + angleOffset;
+                
+                
+                const x = Math.sin(totalAngle) * radius;
+                const z = Math.cos(totalAngle) * radius;
+                
+                
+                const y = Math.sin(totalAngle * 2) * 30;
+
+                
+                
+                
+                
+                
+                const tiltX = Math.sin(totalAngle) * 10;
+                const tiltY = -Math.sin(totalAngle) * 15;
+                
+                phone.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+                
+                
+                
+                
+                phone.style.zIndex = Math.round(z + 1000); 
+                
+                
+                const opacity = (z + radius) / (radius * 2); 
+                phone.style.opacity = 0.4 + (opacity * 0.6); 
+            });
+
+            requestAnimationFrame(animateScene);
+        }
+
+        animateScene();
+    </script>
+
+</body></html>

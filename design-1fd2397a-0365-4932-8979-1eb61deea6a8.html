@@ -1,0 +1,254 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">How It Works - Ivy Insights</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="6">
+    <script vid="7">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        ivy: {
+                            bg: '#0a0a0a',
+                            purple: '#b33eff',
+                            cyan: '#00f0ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style vid="8">
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 30px rgba(179, 62, 255, 0.4);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(179, 62, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .timeline-line {
+            background: linear-gradient(to bottom, #b33eff, #00f0ff, #b33eff);
+            background-size: 100% 200%;
+            animation: flow 4s linear infinite;
+        }
+
+        @keyframes flow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 200%; }
+        }
+
+        .milestone-glow {
+            box-shadow: 0 0 20px rgba(179, 62, 255, 0.6), inset 0 0 10px rgba(179, 62, 255, 0.4);
+        }
+
+        .cyan-glow {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 30px rgba(179, 62, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.5);
+        }
+
+        .step-number {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen bg-ivy-bg" vid="9">
+    
+    <div class="fixed inset-0 z-0 opacity-40 pointer-events-none" vid="10">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(179,62,255,0.15)_0%,rgba(10,10,10,1)_70%)]" vid="11"></div>
+    </div>
+
+    
+    <nav class="fixed top-0 w-full z-50 bg-ivy-bg/80 backdrop-blur-md border-b border-white/5" vid="12">
+        <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between" vid="13">
+            <div class="flex items-center gap-2 cursor-pointer group" vid="14">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-ivy-purple to-ivy-cyan p-[1px]" vid="15">
+                    <div class="w-full h-full bg-[#0a0a0a] rounded-[7px] flex items-center justify-center group-hover:bg-transparent transition-all" vid="16">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="17">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" vid="18"></path>
+                        </svg>
+                    </div>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-white" vid="19">Ivy Insights</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60" vid="20">
+                <a href="#" class="hover:text-white transition-colors" vid="21">About</a>
+                <a href="#" class="text-white border-b-2 border-ivy-cyan pb-1" vid="22">Process</a>
+                <a href="#" class="hover:text-white transition-colors" vid="23">Cohorts</a>
+                <a href="#" class="hover:text-white transition-colors" vid="24">Apps</a>
+            </div>
+
+            <button class="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white hover:text-black transition-all" vid="25">
+                Sign In
+            </button>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-32 pb-24 px-6" vid="26">
+        <div class="max-w-5xl mx-auto" vid="27">
+            
+            <div class="text-center mb-24" vid="28">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivy-cyan/30 bg-ivy-cyan/5 mb-6" vid="29">
+                    <span class="text-[10px] font-bold tracking-widest text-ivy-cyan uppercase" vid="30">The Blueprint</span>
+                </div>
+                <h1 class="font-display text-5xl md:text-6xl font-bold mb-6 text-glow" vid="31">
+                    How We Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-ivy-cyan to-ivy-purple" vid="32">Together</span>
+                </h1>
+                <p class="text-white/50 text-lg max-w-xl mx-auto" vid="33">
+                    From initial spark to global launch. A streamlined process designed for creators who value ownership.
+                </p>
+            </div>
+
+            
+            <div class="relative" vid="34">
+                
+                <div class="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 timeline-line hidden md:block" vid="35"></div>
+
+                <div class="space-y-32 relative" vid="36">
+                    
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group" vid="37">
+                        <div class="md:w-[45%] text-center md:text-right order-2 md:order-1" vid="38">
+                            <h3 class="text-2xl font-display font-bold text-white mb-3" vid="39">Apply to Join</h3>
+                            <p class="text-white/50 leading-relaxed" vid="40">
+                                Share your vision, your audience stats, and what makes your community unique. We select creators ready for the next level of monetization.
+                            </p>
+                        </div>
+                        
+                        <div class="relative z-20 w-12 h-12 rounded-full bg-ivy-bg border-4 border-ivy-purple milestone-glow flex items-center justify-center order-1 md:order-2 mb-8 md:mb-0" vid="41">
+                            <div class="w-2 h-2 rounded-full bg-white animate-ping" vid="42"></div>
+                        </div>
+
+                        <div class="md:w-[45%] order-3" vid="43">
+                            <div class="glass-card p-8 rounded-2xl" vid="44">
+                                <span class="step-number text-6xl font-display font-black block mb-2" vid="45">01</span>
+                                <div class="flex items-center gap-2 text-ivy-purple text-xs font-bold uppercase tracking-widest" vid="46">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="47"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" vid="48"></path></svg>
+                                    Application Phase
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group" vid="49">
+                        <div class="md:w-[45%] order-3 md:order-1" vid="50">
+                            <div class="glass-card p-8 rounded-2xl" vid="51">
+                                <span class="step-number text-6xl font-display font-black block mb-2" vid="52">02</span>
+                                <div class="flex items-center gap-2 text-ivy-cyan text-xs font-bold uppercase tracking-widest" vid="53">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="54"><path d="M13 10V3L4 14h7v7l9-11h-7z" vid="55"></path></svg>
+                                    Vision Alignment
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-20 w-12 h-12 rounded-full bg-ivy-bg border-4 border-ivy-cyan cyan-glow flex items-center justify-center order-1 md:order-2 mb-8 md:mb-0" vid="56">
+                            <div class="w-2 h-2 rounded-full bg-white" vid="57"></div>
+                        </div>
+
+                        <div class="md:w-[45%] text-center md:text-left order-2 md:order-3" vid="58">
+                            <h3 class="text-2xl font-display font-bold text-white mb-3" vid="59">Strategy Session</h3>
+                            <p class="text-white/50 leading-relaxed" vid="60">
+                                We dive deep into your brand identity. We define the core features, revenue model, and UX that will turn followers into subscribers.
+                            </p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group" vid="61">
+                        <div class="md:w-[45%] text-center md:text-right order-2 md:order-1" vid="62">
+                            <h3 class="text-2xl font-display font-bold text-white mb-3" vid="63">App Build &amp; Dev</h3>
+                            <p class="text-white/50 leading-relaxed" vid="64">
+                                Our factory goes to work. We handle the full engineering, design, and cloud infrastructure while you focus on content.
+                            </p>
+                        </div>
+                        
+                        <div class="relative z-20 w-12 h-12 rounded-full bg-ivy-bg border-4 border-ivy-purple milestone-glow flex items-center justify-center order-1 md:order-2 mb-8 md:mb-0" vid="65">
+                            <div class="w-2 h-2 rounded-full bg-white" vid="66"></div>
+                        </div>
+
+                        <div class="md:w-[45%] order-3" vid="67">
+                            <div class="glass-card p-8 rounded-2xl" vid="68">
+                                <span class="step-number text-6xl font-display font-black block mb-2" vid="69">03</span>
+                                <div class="flex items-center gap-2 text-ivy-purple text-xs font-bold uppercase tracking-widest" vid="70">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="71"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" vid="72"></path></svg>
+                                    Factory Production
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group" vid="73">
+                        <div class="md:w-[45%] order-3 md:order-1" vid="74">
+                            <div class="glass-card p-8 rounded-2xl relative overflow-hidden" vid="75">
+                                <div class="absolute inset-0 bg-gradient-to-br from-ivy-cyan/10 to-ivy-purple/10 opacity-50" vid="76"></div>
+                                <span class="step-number text-6xl font-display font-black block mb-2 relative z-10" vid="77">04</span>
+                                <div class="flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest relative z-10" vid="78">
+                                    <svg class="w-4 h-4 text-ivy-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="79"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-7.714 2.143L11 21l-2.286-6.857L1 12l7.714-2.143L11 3z" vid="80"></path></svg>
+                                    Shared Success
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-20 w-16 h-16 rounded-full bg-white flex items-center justify-center order-1 md:order-2 mb-8 md:mb-0 shadow-[0_0_40px_rgba(255,255,255,0.4)]" vid="81">
+                            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="82"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" vid="83"></path></svg>
+                        </div>
+
+                        <div class="md:w-[45%] text-center md:text-left order-2 md:order-3" vid="84">
+                            <h3 class="text-2xl font-display font-bold text-white mb-3" vid="85">Launch &amp; Co-Own</h3>
+                            <p class="text-white/50 leading-relaxed" vid="86">
+                                The app goes live on App Store &amp; Play Store. We split the equity and revenue 50/50. We scale together as long-term partners.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mt-40 text-center glass-card p-12 rounded-3xl border-ivy-purple/20" vid="87">
+                <h2 class="text-3xl font-display font-bold text-white mb-6" vid="88">Ready to Start Your Journey?</h2>
+                <p class="text-white/50 mb-10 max-w-lg mx-auto" vid="89">
+                    We only open 4 cohort slots per quarter. Apply now for the Q3 intake.
+                </p>
+                <button class="btn-glow px-10 py-5 bg-white text-black rounded-full font-bold text-lg hover:scale-105 transition-transform" vid="90">
+                    Apply for Next Cohort
+                </button>
+            </div>
+        </div>
+    </main>
+
+    
+    <div class="fixed top-1/4 -left-20 w-64 h-64 bg-ivy-purple/10 blur-[120px] rounded-full pointer-events-none" vid="91"></div>
+    <div class="fixed bottom-1/4 -right-20 w-64 h-64 bg-ivy-cyan/10 blur-[120px] rounded-full pointer-events-none" vid="92"></div>
+
+</body></html>
